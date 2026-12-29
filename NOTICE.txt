@@ -1,0 +1,9 @@
+PocketOSC Extensions
+Source: https://github.com/ccc007ccc/PocketOSC-extensions
+Copyright (c) PocketOSC contributors. All rights reserved except as otherwise provided.
+
+Third-party components remain subject to their respective licenses.
+Kotlin Standard Library and kotlinx.coroutines are distributed under Apache License 2.0.
+https://github.com/JetBrains/kotlin
+https://github.com/Kotlin/kotlinx.coroutines
+https://www.apache.org/licenses/LICENSE-2.0

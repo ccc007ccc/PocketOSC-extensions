@@ -1,0 +1,62 @@
+import groovy.json.JsonSlurper
+
+// One manifest is the source of the extension id, Android package and release version.
+def definition = file('src/main/extension/manifest.json')
+def metadata = new JsonSlurper().parse(definition)
+def prefix = "POCKETOSC_EXT_${project.name.toUpperCase(Locale.ROOT)}_"
+def signingFile = System.getenv(prefix + 'KEYSTORE')
+def signingAlias = System.getenv(prefix + 'ALIAS')
+def signingPassword = System.getenv(prefix + 'PASSWORD')
+def canSign = signingFile && signingAlias && signingPassword
+
+android {
+    namespace = metadata.packageName
+    compileSdk { version = release(37) { minorApiLevel = 2 } }
+    buildToolsVersion = '37.0.0'
+    buildFeatures { buildConfig = true }
+    defaultConfig {
+        applicationId = metadata.packageName
+        minSdk = 28
+        targetSdk = 37
+        versionCode = project.ext.extensionVersionCode
+        versionName = metadata.version
+        buildConfigField 'String', 'EXTENSION_ID', '"'+ metadata.id +'"'
+        ndk { abiFilters.add('arm64-v8a') }
+    }
+    if (canSign) {
+        signingConfigs.create('extension') {
+            storeFile = file(signingFile)
+            storePassword = signingPassword
+            keyAlias = signingAlias
+            keyPassword = signingPassword
+        }
+    }
+    buildTypes {
+        debug { applicationIdSuffix = '.check' }
+        release {
+            if (canSign) signingConfig = signingConfigs.extension
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation project(':runtime')
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20261213'
+}
+
+// Only explicitly signed release variants can become distribution packages.
+def apk = layout.buildDirectory.file("outputs/apk/release/${project.name}-release.apk")
+def destination = layout.buildDirectory.dir('outputs/extension')
+tasks.register('packageExtension', Exec) {
+    dependsOn 'assembleRelease', 'lintRelease', 'test', ':runtime:test', ':protocol:test'
+    doFirst {
+        if (!canSign) throw new GradleException("Set ${prefix}KEYSTORE, ${prefix}ALIAS and ${prefix}PASSWORD")
+        commandLine 'python3', rootProject.file('tools/package-extension.py'), definition,
+            apk.get().asFile, destination.get().asFile
+    }
+}
