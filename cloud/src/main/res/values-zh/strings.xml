@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="busy">正在检查账号…</string>
+    <string name="empty">尚未保存账号</string>
+    <string name="configured">已保存密钥，首次调用时由服务商验证。重新填写可替换。</string>
+    <string name="save">保存密钥</string>
+    <string name="clear">删除密钥</string>
+    <string name="invalid">请完整填写密钥，内容中不能有空格或换行。</string>
+    <string name="cannot_store">无法访问加密账号。可先删除已保存的密钥，再重新填写。</string>
+    <string name="storage">密钥仅由本扩展在本机加密保存，PocketOSC 无法读取。已提交的请求即使取消也可能计费。</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="busy">アカウントを確認中…</string>
+    <string name="empty">アカウント未設定</string>
+    <string name="configured">キーを保存しました。初回使用時にサービス側が確認します。変更するには再入力してください。</string>
+    <string name="save">キーを保存</string>
+    <string name="clear">キーを削除</string>
+    <string name="invalid">必要な項目を空白や改行なしで入力してください。</string>
+    <string name="cannot_store">暗号化したアカウントを読み書きできません。保存したキーを削除し、再入力してください。</string>
+    <string name="storage">キーは本拡張機能が端末で暗号化して保存し、PocketOSC からは読み取れません。送信済みのリクエストはキャンセルしても課金される場合があります。</string>
+</resources>
