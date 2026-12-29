@@ -11,6 +11,8 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <service android:name=".Sharing" android:exported="false" android:process=":engine"
+            android:foregroundServiceType="connectedDevice" />
         <!-- EngineService authorizes the Binder UID against the host package and signing certificate. -->
         <service android:name=".ProviderService" android:exported="true" android:process=":engine"
             tools:ignore="ExportedService">

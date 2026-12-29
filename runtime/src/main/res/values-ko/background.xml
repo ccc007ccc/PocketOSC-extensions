@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="background_title">백그라운드 실행</string>
+    <string name="background_hint">연결이 안 되거나 화면이 꺼지면 연결이 끊기는 경우 이 확장을 한 번 여세요. 시스템 설정에서 이 확장과 PocketOSC의 배터리 사용을 제한 없음으로 설정하고 백그라운드 실행 또는 자동 시작을 허용하세요.</string>
+    <string name="background_open">확장 앱 설정 열기</string>
+    <string name="background_missing">Android 설정의 앱 목록에서 이 확장을 찾으세요.</string>
+</resources>

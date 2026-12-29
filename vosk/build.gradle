@@ -6,6 +6,9 @@ apply from: rootProject.file('gradle/extension.gradle')
 android.defaultConfig.testInstrumentationRunner = 'io.pocketosc.extension.vosk.ModelChecks'
 
 dependencies {
+    implementation project(':lan')
     implementation('com.alphacephei:vosk-android:0.3.75@aar') { transitive = false }
     implementation 'net.java.dev.jna:jna:5.19.1@aar'
 }
+
+tasks.named('packageExtension') { dependsOn ':lan:test', ':lan:lintRelease' }

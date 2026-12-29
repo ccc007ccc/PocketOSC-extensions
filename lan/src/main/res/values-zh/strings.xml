@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lan_share">局域网共享</string>
+    <string name="lan_notice">本网络中的设备可使用语音识别。</string>
+    <string name="lan_stop">停止共享</string>
+    <string name="lan_start">开始共享</string>
+    <string name="lan_warning">通过 Wi-Fi 或有线网络共享当前语言。无需配对，音频和识别文字以明文传输。请仅在可信网络开启，离开该网络会停止共享。</string>
+    <string name="lan_starting">正在连接局域网…</string>
+    <string name="lan_failed">无法共享，请检查局域网连接和本地网络权限。</string>
+    <string name="lan_ready">正在共享。在另一台设备打开 PocketOSC → 扩展中心 → 局域网。</string>
+    <string name="lan_idle">未开启共享。</string>
+</resources>

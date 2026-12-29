@@ -53,7 +53,7 @@ dependencies {
 def apk = layout.buildDirectory.file("outputs/apk/release/${project.name}-release.apk")
 def destination = layout.buildDirectory.dir('outputs/extension')
 tasks.register('packageExtension', Exec) {
-    dependsOn 'assembleRelease', 'lintRelease', 'test', ':runtime:test', ':protocol:test'
+    dependsOn 'assembleRelease', 'lintRelease', 'test', ':runtime:test', ':runtime:lintRelease', ':protocol:test'
     doFirst {
         if (!canSign) throw new GradleException("Set ${prefix}KEYSTORE, ${prefix}ALIAS and ${prefix}PASSWORD")
         commandLine 'python3', rootProject.file('tools/package-extension.py'), definition,

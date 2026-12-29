@@ -19,7 +19,7 @@ fun interface TextEngine {
     suspend fun translate(text: String, sourceLanguage: String?, targetLanguage: String): String
 }
 
-internal class AudioPipe : AudioInput {
+class AudioPipe : AudioInput {
     private val frames = Channel<ByteArray>(MAX_FRAMES, onUndeliveredElement = { it.fill(0) })
     private var count = 0
     private var finished = false

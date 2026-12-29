@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="background_title">Background operation</string>
+    <string name="background_hint">If PocketOSC cannot connect or loses the connection with the screen off, open this extension once. In system settings, allow unrestricted battery use and background or auto-start for this extension and PocketOSC.</string>
+    <string name="background_open">Open extension app settings</string>
+    <string name="background_missing">Open Android settings and find this extension under Apps.</string>
+</resources>

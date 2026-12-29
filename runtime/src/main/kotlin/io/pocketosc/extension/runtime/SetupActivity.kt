@@ -1,6 +1,11 @@
 package io.pocketosc.extension.runtime
 
 import android.app.Activity
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.net.Uri
+import android.provider.Settings
+import android.widget.Toast
 import android.os.Build
 import android.os.Bundle
 import android.view.Gravity
@@ -52,6 +57,27 @@ abstract class SetupActivity : Activity() {
         it.minHeight = dp(56)
         it.setOnClickListener { click() }
         panel.addView(it)
+    }
+
+    protected fun backgroundSettings() {
+        label(getText(R.string.background_title), 20f)
+        label(getText(R.string.background_hint))
+        action(R.string.background_open) {
+            val details = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null))
+            // Horizon OS can intercept an implicit settings intent before Android Settings sees it.
+            for (intent in listOf(Intent(details).setPackage("com.android.settings"), details,
+                Intent(Settings.ACTION_MANAGE_APPLICATIONS_SETTINGS).setPackage("com.android.settings"))) {
+                try {
+                    startActivity(intent)
+                    return@action
+                } catch (_: ActivityNotFoundException) {
+                    // Another Android settings handler may still be available.
+                } catch (_: SecurityException) {
+                    // Some headset firmware restricts individual screens.
+                }
+            }
+            Toast.makeText(this, R.string.background_missing, Toast.LENGTH_LONG).show()
+        }
     }
 
     override fun onDestroy() {
