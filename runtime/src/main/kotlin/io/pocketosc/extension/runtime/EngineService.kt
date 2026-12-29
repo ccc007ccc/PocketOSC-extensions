@@ -83,7 +83,7 @@ abstract class EngineService : Service() {
                         checkNotNull(current.audio).append(requireNotNull(data.getByteArray("pcm16le")))
                     }
                     FINISH_RECOGNITION -> checkNotNull(current.audio).finish()
-                    CANCEL_RECOGNITION -> current.close()
+                    CANCEL_REQUEST -> current.close()
                     else -> current.reject()
                 }
             } catch (_: RuntimeException) {

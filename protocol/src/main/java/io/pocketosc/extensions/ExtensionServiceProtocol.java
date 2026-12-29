@@ -11,7 +11,9 @@ public final class ExtensionServiceProtocol {
     public static final int OPEN_RECOGNITION = 1;
     public static final int PUSH_AUDIO = 2;
     public static final int FINISH_RECOGNITION = 3;
-    public static final int CANCEL_RECOGNITION = 4;
+    /** Cancels this request, including a pending translation, without interrupting other bindings. */
+    public static final int CANCEL_REQUEST = 4;
+    public static final int CANCEL_RECOGNITION = CANCEL_REQUEST;
     public static final int TRANSLATE = 5;
     public static final int EVENT_PARTIAL = 101;
     public static final int EVENT_FINAL = 102;
