@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PocketOSC 用 Baidu 音声認識</string>
+    <string name="introduction">Baidu AI Cloud で短文音声認識を有効にします。選択すると標準中国語の音声を発話ごとに Baidu に送信し、確定した結果を返します。途中表示はなく、料金が発生する場合があります。</string>
+    <string name="key">API Key</string>
+    <string name="secret">Secret Key</string>
+</resources>

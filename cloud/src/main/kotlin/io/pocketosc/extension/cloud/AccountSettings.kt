@@ -17,6 +17,7 @@ abstract class AccountSettings : SetupActivity() {
     protected abstract val keyHint: Int
     protected open val secretHint: Int? = null
     protected open val proOption: Int? = null
+    protected open fun accountChanged() = Unit
 
     override fun onCreate(saved: Bundle?) {
         window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
@@ -66,9 +67,17 @@ abstract class AccountSettings : SetupActivity() {
                 status.setText(R.string.invalid)
                 return@action
             }
-            update { accounts.save(account) }
+            update {
+                accounts.save(account)
+                accountChanged()
+            }
         }
-        val clear = action(R.string.clear) { update { accounts.clear() } }
+        val clear = action(R.string.clear) {
+            update {
+                accounts.clear()
+                accountChanged()
+            }
+        }
         controls += listOfNotNull(key, secret, pro, save, clear)
         update {}
         label(getText(R.string.storage), 14f)

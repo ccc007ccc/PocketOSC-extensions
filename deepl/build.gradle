@@ -1,0 +1,8 @@
+plugins { id 'com.android.application' }
+
+ext.extensionVersionCode = 1
+apply from: rootProject.file('gradle/extension.gradle')
+
+dependencies { implementation project(':cloud') }
+
+tasks.named('packageExtension') { dependsOn ':cloud:test', ':cloud:lintRelease' }

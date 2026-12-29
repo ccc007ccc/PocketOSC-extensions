@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PocketOSC용 Baidu 음성 인식</string>
+    <string name="introduction">Baidu AI Cloud에서 단문 음성 인식을 활성화하세요. 이 확장을 선택하면 표준 중국어 발화가 끝난 뒤 구간별로 Baidu에 보내 최종 결과를 받습니다. 실시간 미리보기는 없으며 요금이 부과될 수 있습니다.</string>
+    <string name="key">API Key</string>
+    <string name="secret">Secret Key</string>
+</resources>

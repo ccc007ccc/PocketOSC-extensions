@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Baidu Speech for PocketOSC</string>
+    <string name="introduction">Enable short speech recognition in Baidu AI Cloud. When selected, each complete Mandarin segment goes to Baidu for a final transcript. No live previews. Usage may incur charges.</string>
+    <string name="key">API Key</string>
+    <string name="secret">Secret Key</string>
+</resources>

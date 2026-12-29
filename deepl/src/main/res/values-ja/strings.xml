@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PocketOSC 用 DeepL</string>
+    <string name="introduction">選択すると翻訳するテキストを DeepL API に送信します。既定は API Free です。API Pro のキーでは下の項目を選択してください。翻訳先の言語ごとにリクエストが送信され、課金される場合があります。</string>
+    <string name="key">DeepL API キー</string>
+    <string name="pro">DeepL API Pro を使用</string>
+</resources>

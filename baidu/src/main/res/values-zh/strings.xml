@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PocketOSC · 百度短语音</string>
+    <string name="introduction">请在百度智能云开通短语音识别。选用本扩展后，每段普通话会在说完后发送至百度，返回最终文字，无实时预览。服务可能收费。</string>
+    <string name="key">API Key</string>
+    <string name="secret">Secret Key</string>
+</resources>
