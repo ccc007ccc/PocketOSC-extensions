@@ -55,7 +55,7 @@ abstract class EngineService : Service() {
                     putString("message", "Check the extension configuration")
                 } else {
                     putString("text", text)
-                    if (language != null) putString("targetLanguage", language)
+                    if (language != null) putString(if (type == EVENT_TRANSLATION_RESULT) "targetLanguage" else "language", language)
                 }
             }
             target.send(Message.obtain(null, type).apply { this.data = data })
@@ -107,13 +107,15 @@ abstract class EngineService : Service() {
                 withTimeout(30_000L) {
                     withContext(Dispatchers.IO) {
                         if (audio != null) {
-                            val language = data.getString("language")?.also { require(it.length <= 64) }
-                            val result = checkNotNull(speech).recognize(audio, language) { draft ->
+                            val recognizer = checkNotNull(speech)
+                            val requested = data.getString("language")?.also { require(it.length <= 64) }
+                            val language = recognizer.resolveLanguage(requested)
+                            val result = recognizer.recognize(audio, language) { draft ->
                                 ensureActive()
-                                call.send(EVENT_PARTIAL, draft)
+                                call.send(EVENT_PARTIAL, draft, language)
                             }
                             ensureActive()
-                            call.send(EVENT_FINAL, result)
+                            call.send(EVENT_FINAL, result, language)
                         } else {
                             val text = requireNotNull(data.getString("text"))
                             val source = data.getString("sourceLanguage")

@@ -97,12 +97,15 @@ internal class OfflineEngine private constructor(private val files: ModelFiles) 
         }
     }
 
+    override fun resolveLanguage(requested: String?): String =
+        if (requested.isNullOrBlank() || requested == "und" || requested == "auto") checkNotNull(files.selected()).language
+        else Pack.entries.single { it.language.substringBefore('-').equals(requested.substringBefore('-'), true) }.language
+
     override suspend fun recognize(audio: AudioInput, language: String?, partial: (String) -> Unit): String =
         withContext(Dispatchers.IO) {
             lock.withLock {
-                val pack = if (language.isNullOrBlank() || language == "und" || language == "auto")
-                    checkNotNull(files.selected())
-                else Pack.entries.single { it.language.substringBefore('-').equals(language.substringBefore('-'), true) }
+                val resolved = resolveLanguage(language)
+                val pack = Pack.entries.single { it.language == resolved }
                 require(files.installed(pack))
                 expiry?.cancel()
                 try {

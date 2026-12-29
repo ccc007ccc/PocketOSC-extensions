@@ -4,6 +4,8 @@ import kotlinx.coroutines.channels.Channel
 
 /** Borrowed mono, 16 kHz PCM16LE samples. The caller wipes each frame on return. */
 interface SpeechEngine {
+    fun resolveLanguage(requested: String?): String? = requested
+
     suspend fun recognize(
         audio: AudioInput,
         language: String?,
