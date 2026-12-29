@@ -1,0 +1,24 @@
+{
+  "id": "io.pocketosc.extension.vosk",
+  "name": "Vosk · 离线语音识别",
+  "description": "下载普通话或英语小模型后在本机识别，可在可信局域网中共享。",
+  "version": "1.0.0",
+  "packageName": "io.pocketosc.extension.vosk",
+  "serviceClass": "io.pocketosc.extension.vosk.ProviderService",
+  "apiVersion": 1,
+  "capabilities": [
+    "speech_recognition"
+  ],
+  "runtime": [
+    "offline",
+    "lan"
+  ],
+  "languages": [
+    "zh-CN",
+    "en-US"
+  ],
+  "minAppVersion": "0.6.8",
+  "author": "ccc007ccc",
+  "license": "LicenseRef-PocketOSC-Extensions",
+  "sourceUrl": "https://github.com/ccc007ccc/PocketOSC-extensions/tree/main/vosk"
+}
