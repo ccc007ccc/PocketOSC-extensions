@@ -78,6 +78,38 @@ class LocalModelsTest {
         assertEquals(1, closed.get())
     }
 
+    @Test fun concurrentPreparationLoadsOnceWithoutTranscribingAndSharesTheFirstRequest() = runBlocking {
+        val opens = AtomicInteger()
+        val calls = AtomicInteger()
+        val closes = AtomicInteger()
+        val engine = LocalModels(files) { pack, _ ->
+            opens.incrementAndGet()
+            object : LoadedModel {
+                override suspend fun recognize(audio: AudioInput, partial: (String) -> Unit): String {
+                    calls.incrementAndGet()
+                    return pack.language
+                }
+                override fun close() { closes.incrementAndGet() }
+            }
+        }
+        assertTrue(runCatching { engine.prepare() }.isFailure)
+        install(zh)
+        List(3) { async { engine.prepare() } }.awaitAll()
+        assertEquals(1, opens.get())
+        assertEquals(0, calls.get())
+        assertEquals("zh-CN", engine.recognize(silence, "zh") {})
+        assertEquals(1, calls.get())
+        assertEquals(1, opens.get())
+        install(en)
+        files.select(en)
+        engine.prepare()
+        assertEquals(1, closes.get())
+        assertEquals("en-US", engine.recognize(silence, null) {})
+        assertEquals(2, opens.get())
+        engine.release()
+        assertEquals(2, closes.get())
+    }
+
     @Test fun reusesOneEngineAndReleasesItOnIdle() = runBlocking {
         val opened = AtomicInteger()
         val released = CompletableDeferred<Unit>()

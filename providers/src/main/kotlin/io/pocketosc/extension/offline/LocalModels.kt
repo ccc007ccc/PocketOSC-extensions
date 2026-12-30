@@ -29,7 +29,13 @@ class LocalModels(
         return language
     }
 
+    /** Load the selected language without opening audio, running a dummy utterance or retaining it past idle. */
+    suspend fun prepare() = withModel(null) { Unit }
+
     override suspend fun recognize(audio: AudioInput, language: String?, partial: (String) -> Unit): String =
+        withModel(language) { it.recognize(audio, partial) }
+
+    private suspend fun <T> withModel(language: String?, use: suspend (LoadedModel) -> T): T =
         withContext(Dispatchers.IO) {
             lock.withLock {
                 val resolved = resolveLanguage(language)
@@ -41,7 +47,7 @@ class LocalModels(
                         loaded = pack to open(pack, files.directory(pack))
                     }
                     ensureActive()
-                    checkNotNull(loaded).second.recognize(audio, partial)
+                    use(checkNotNull(loaded).second)
                 } catch (cancel: CancellationException) {
                     throw cancel
                 } catch (error: Exception) {
