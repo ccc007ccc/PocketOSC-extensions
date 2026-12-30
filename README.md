@@ -1,73 +1,42 @@
-# PocketOSC Extensions
+# PocketOSC 扩展
 
-这里维护 [PocketOSC](https://github.com/ccc007ccc/PocketOSC) 的独立语音识别和文字翻译扩展。每款扩展单独安装、配置、更新和卸载。识别与翻译可分别选用不同扩展，也可搭配主程序已有的模型。
+在 [PocketOSC](https://github.com/ccc007ccc/PocketOSC) 的扩展中心安装、配置、更新和删除语音识别与翻译扩展。**手机和头显都只需要安装 PocketOSC**。需要含扩展中心的 0.6.8 或更高版本，0.6.7 没有这个入口。
 
-**当前状态**　源码可独立构建，要求 PocketOSC 0.6.8 或更高版本。已发布的 0.6.7 没有扩展中心。目前没有上架安装包。正式下载地址、包摘要、签名证书和已验证设备以[扩展索引](https://github.com/ccc007ccc/PocketOSC-extension-index)为准。
+## 安装
 
-## 可用引擎
+打开「设置 → 扩展中心 → 目录」。离线扩展可选语言，点「下载并安装」后会一并准备所选模型和运行库。完成后回到「已安装」，点「用于语音识别」或「用于文字翻译」。点卡片标题可查看作者、来源和版本。选用扩展不会改写原模型中心的配置。
 
-| 扩展 | 配置 | 数据去向 |
+也可以用下面的文件链接打开 GitHub 文件页，保存原始 `.pocketoscx` 文件，再从「已安装 → 导入扩展包」选择。导入离线扩展后，可以在「管理模型」下载或导入对应的原始模型包。首次准备运行库需要联网。扩展文件是 UTF-8 JSON，只包含指定引擎的数据。
+
+| 扩展文件 | 使用方式 | 验证范围 |
 | --- | --- | --- |
-| [Vosk 离线语音识别](vosk) | 下载普通话或美式英语小模型，选中所需语言 | 识别在安装模型的设备上完成，支持实时预览和最终结果。可选局域网共享 |
-| [百度普通话短语音识别](baidu) | 在扩展里填写已开通短语音识别的 API Key 和 Secret Key | 每段语音结束后向百度申请或复用访问令牌，提交该段音频。只返回最终结果 |
-| [DeepL 文字翻译](deepl) | 填写 DeepL API 密钥并选对 Free 或 Pro | 向对应的 DeepL 接口发送待译文字，目标语言支持中、英、日、韩 |
+| [微信输入法 · 离线语音识别](wetype/wetype.pocketoscx) | 普通话，模型和词表从腾讯的语音包按需获取。本机识别，可选局域网共享 | Android 真机合成语音、听写、字幕、局域网发现与识别 |
+| [Vosk · 离线语音识别](vosk/vosk.pocketoscx) | 普通话、美式英语小模型，按语言下载，可选局域网共享 | Android 真机英文合成语音、听写、字幕、局域网发现与识别 |
+| [百度 · 普通话短语音识别](baidu/baidu.pocketoscx) | 需要已开通短语音识别的百度智能云 API Key 和 Secret Key。语音分段发给百度，只有最终结果 | 模拟接口、Android 账号存取和未配置时拒绝请求，未验证真实计费调用 |
+| [DeepL · 文字翻译](deepl/deepl.pocketoscx) | 填入 DeepL API 密钥并选择 Free 或 Pro，向相应服务发送待译文字。支持中英日韩 | 模拟接口、Android 账号存取和未配置时拒绝请求，未验证真实计费调用 |
 
-云服务按各自账号和套餐计费，取消已提交的请求仍可能产生费用。保存密钥只会写入本机，服务商在首次请求时验证账号。每个扩展使用独立的 Android 应用存储和 Keystore，主程序接收推理结果，无需读取密钥。可在扩展设置中替换或删除账号。
+正式收录范围见[独立索引](https://github.com/ccc007ccc/PocketOSC-extension-index)。目录安装的扩展从原目录更新，本地文件导入的扩展通过导入更高版本更新。删除前会在应用内确认，同时清理对应模型、账号和任务选择。
 
-Vosk 安装包不含模型权重。首次下载访问 [Alpha Cephei](https://alphacephei.com/vosk/models)，校验[文件大小和 SHA-256](vosk/src/main/kotlin/io/pocketosc/extension/vosk/ModelFiles.kt)后才安装。模型可单独删除。进程最多保留一份已加载的模型，空闲约 90 秒后释放。
+云端需要自己的服务商账号，可能产生费用。保存账号只写入 PocketOSC 私有存储，密钥由 Android Keystore 保护。各扩展的账号分开保存，不会读取模型中心已有的账号。运行库与模型由主应用按固定地址和摘要校验，按需获取。模型和服务适用各自的使用条款，请确认自己有权使用。
 
-## 使用方式
+## 从手机共享到头显
 
-1. 在支持扩展中心的 PocketOSC 中打开 **设置 → 扩展中心**。可在「目录」中下载已收录的版本，也可在「已安装」中导入从可信发布者取得的 `.pocketoscx`。核对包信息后按 Android 提示确认安装。
-2. 打开独立扩展，下载模型或配置账号。回到扩展中心，为语音识别或文字翻译选择该扩展。仅安装不会改变当前选择。
-3. 部分系统限制后台启动。若首次连接失败，先从系统应用列表手动打开一次扩展，再检查 PocketOSC 和扩展各自的后台运行、自启动及电池设置。手机、Quest 和 PICO 的设置入口随固件变化。
-4. 停用会保留配置。卸载需要系统确认，Android 会清除该扩展的私有模型和账号。更换渠道需在 PocketOSC 中明确选择。
+1. 手机准备好离线模型，在「已安装」中点「共享此模型到局域网」。保持手机连接 Wi-Fi 或以太网，允许 PocketOSC 在后台运行。
+2. 头显打开「扩展中心 → 局域网 → 查找局域网扩展」，选择手机提供的识别服务。接收端无需下载该模型。
+3. 手机点「停止共享并断开所有设备」即可结束。离开当前网络也会停止。服务不会随设备重启自动开启。
 
-### 在同一局域网共享 Vosk
+仅在可信网络使用。同一子网内的设备无需配对，语音及结果经明文 TCP 传输。共享端只提供选中的语言。手机实测使用同机独立会话，双机、Quest 和 PICO 仍需分别验证。
 
-在有模型的设备上打开 Vosk，选择模型后启动共享，按提示授予本地网络和通知权限。另一台设备只需在 PocketOSC 的「扩展中心 → 局域网」中搜索并选择该服务。识别由提供方计算，客户端仍负责录音、分帧、传输和界面显示。
+## 源码与复验
 
-共享仅面向 Wi-Fi 或以太网的私有 IPv4 同一子网。发现使用 `_pocketosc-ext._tcp.`，音频和文字通过明文 TCP 传送，无需配对。**只在可信网络启用**。共享时同一子网的其他设备也可提交识别请求。可以从扩展设置或前台通知停止。离开所选网络后需重新开启。
+- [protocol](protocol) 维护请求常量与局域网编解码。[engine](engine) 提供统一 PCM16LE 音频接口、识别队列及局域网语音服务。
+- [providers](providers) 是编入 PocketOSC 的 Android 引擎源码库。主程序按提交和文件摘要锁定源码，在私有进程内执行。更新已有引擎的数据可单独发布，新底层引擎随主程序版本发布。
+- [无权重图生成器](wetype/build_graph.py) 用 Python 和 ONNX 1.24.0 从已授权的指定模型文件读取张量布局并构造计算图。输出只能引用同目录的模型数据。运行库和权重均不包含在本仓库。
+- 包格式、收录要求与检查脚本见[索引说明](https://github.com/ccc007ccc/PocketOSC-extension-index/blob/main/docs/submission.zh-CN.md)。许可说明见 [NOTICE.txt](NOTICE.txt)。
 
-## 工程结构
-
-| 模块 | 职责 |
-| --- | --- |
-| [protocol](protocol) | 与宿主 `extension-protocol` 同步的 JVM 协议 v1，定义 Messenger 消息和局域网编解码 |
-| [runtime](runtime) | 调用方校验、服务绑定、工作线程、音频队列、取消、HTTPS 请求和设置页基础控件 |
-| [cloud](cloud) | 云端扩展共用的本地账号管理、加密保存和响应解析 |
-| [lan](lan) | Android 局域网发现广播、前台服务和语音 TCP 服务端 |
-| [vosk](vosk)、[baidu](baidu)、[deepl](deepl) | 各自的 Android 应用、引擎、设置、清单和测试 |
-
-宿主按 16 kHz、单声道、PCM16LE 发送每帧最多 20 ms 的音频。扩展通过导出的 `io.pocketosc.extension.BIND` 服务异步回复。预览仅用于显示，分段结束后的最终结果才交给翻译和发送。每个请求独立取消。正式构建会[核对调用方的 UID、包名与签名证书](runtime/src/main/kotlin/io/pocketosc/extension/runtime/Caller.kt)。调试构建额外接受 `io.pocketosc.check` 和 `io.pocketosc.debug`，联调请使用模拟账号。
-
-## 构建与复验
-
-准备 JDK 21、Android SDK 37.2 和 Build-Tools 37.0.0，设置 `ANDROID_HOME`。检查脚本和打包工具使用 Python 3.11 或更高版本。运行下列命令即可独立构建，无需宿主源码、模型或云端账号。
+准备 JDK 21、Android SDK 37.2、Build-Tools 37.0.0 和 Python 3，设置 `ANDROID_HOME`。在工程根目录运行以下命令。最后一条需要相邻目录中的 PocketOSC 主仓。
 
 ```sh
-./gradlew :protocol:test testDebugUnitTest lintDebug lintRelease assembleDebug assembleRelease
-./gradlew :vosk:assembleDebugAndroidTest :cloud:assembleDebugAndroidTest
+./gradlew :protocol:test :engine:test :providers:test :providers:lintDebug :providers:lintRelease
+python3 tools/check-protocol.py ../PocketOSC
 ```
-
-Debug 应用包名带 `.check`。普通 Release 在没有签名配置时生成未签名 APK。修改协议时，将包含扩展协议的宿主源码放到同级目录，运行 `python3 tools/check-protocol.py ../PocketOSC` 比对源码和测试。
-
-- [账号实机检查](cloud/src/androidTest/kotlin/io/pocketosc/extension/cloud/AccountChecks.kt)分四次启动独立的测试应用，依次传入 `-e phase save`、`replace`、`clear`、`empty`。使用模拟账号验证跨进程重启后的保存、替换和清除。
-- [模型实机检查](vosk/src/androidTest/kotlin/io/pocketosc/extension/vosk/ModelChecks.kt)仅适用于无个人配置的隔离版。将清单指定的两个原始 ZIP 放入该应用的 `cache/`，检查安装、选择、加载和移除。该测试会移除普通话模型，保留英语模型供宿主联调。
-- 云端请求格式、异常和取消使用模拟响应测试。真实服务权限和计费、跨机发现、锁屏运行及头显兼容性需单独验收，不能从单测或同机回环推断。
-
-## 生成正式扩展包
-
-每款扩展的 `src/main/extension/manifest.json` 定义 ID、Android 包名、服务和版本。更新时保持 ID、包名和签名一致，同时递增清单版本和模块 `build.gradle` 中的 `extensionVersionCode`。
-
-[打包任务](gradle/extension.gradle)按模块读取签名环境变量。将下表前缀分别加上 `KEYSTORE`、`ALIAS` 和 `PASSWORD`，对应密钥库绝对路径、密钥别名和密码。当前配置使用相同的库密码和密钥密码。请单独保管长期签名文件和凭据。
-
-| 扩展 | 环境变量前缀 | 打包命令 |
-| --- | --- | --- |
-| Vosk | `POCKETOSC_EXT_VOSK_` | `./gradlew :vosk:packageExtension` |
-| 百度 | `POCKETOSC_EXT_BAIDU_` | `./gradlew :baidu:packageExtension` |
-| DeepL | `POCKETOSC_EXT_DEEPL_` | `./gradlew :deepl:packageExtension` |
-
-[打包工具](tools/package-extension.py)校验签名、清单声明和 ZIP 对齐，在各模块的 `build/outputs/extension/` 下生成 `.pocketoscx` 和 `.sha256`，并输出清单、字节数和签名证书摘要。工具不会上传、登记索引或生成设备验收结论。
-
-正式发布前请核对[项目声明](NOTICE.txt)与[第三方许可](vosk/src/main/extension/licenses/Vosk.txt)，验证安装、升级、停用、卸载与真实服务。上传验证过的发布资产后，按[索引收录说明](https://github.com/ccc007ccc/PocketOSC-extension-index/blob/main/docs/submission.zh-CN.md)填写实际下载地址、日期和实测设备并运行完整校验。示例和临时签名包不进入目录。

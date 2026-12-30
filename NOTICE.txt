@@ -7,3 +7,19 @@ Kotlin Standard Library and kotlinx.coroutines are distributed under Apache Lice
 https://github.com/JetBrains/kotlin
 https://github.com/Kotlin/kotlinx.coroutines
 https://www.apache.org/licenses/LICENSE-2.0
+
+LicenseRef-PocketOSC-Extensions refers to the PocketOSC contributor notice above.
+The extension data files contain configuration or weightless model graphs.
+No third-party model weights, user credentials or Android installation packages are included.
+
+Vosk, Java Native Access and optional Vosk models: see licenses/Vosk.txt.
+ONNX Runtime 1.30.0, Microsoft, MIT license.
+https://github.com/microsoft/onnxruntime/blob/v1.30.0/LICENSE
+Android runtime libraries are fetched separately by PocketOSC.
+The optional WeType Mandarin voice archive is provided by Tencent. Its terms
+apply separately. Only use a voice package you are authorized to use.
+https://z.weixin.qq.com/
+Baidu AI Cloud and DeepL are optional third-party services, subject to their
+respective account, billing and data processing terms.
+https://cloud.baidu.com/product/speech/asr
+https://developers.deepl.com/
