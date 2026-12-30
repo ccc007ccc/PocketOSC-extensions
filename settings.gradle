@@ -6,4 +6,4 @@ dependencyResolutionManagement {
     repositories { google(); mavenCentral() }
 }
 rootProject.name = 'PocketOSC-extensions'
-include ':protocol', ':engine', ':runtime', ':vosk', ':wetype', ':offline', ':lan', ':cloud', ':baidu', ':deepl'
+include ':protocol', ':engine', ':providers'

@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="app_name">PocketOSC · Vosk 离线识别</string>
-    <string name="intro">下载语言模型后，在 PocketOSC 的扩展中心选择 Vosk 进行识别。识别在这台设备上完成，音频不会发送到云端。</string>
-    <string name="license">模型来自 Alpha Cephei，采用 Apache 2.0 许可证。alphacephei.com/vosk/models</string>
-</resources>

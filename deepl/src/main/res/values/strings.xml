@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="app_name">DeepL for PocketOSC</string>
-    <string name="introduction">With this extension selected, PocketOSC sends text to the DeepL API. Use an API Free key or select Pro for an API Pro key. Each target language is a separate request and may incur charges.</string>
-    <string name="key">DeepL API key</string>
-    <string name="pro">Use DeepL API Pro</string>
-</resources>

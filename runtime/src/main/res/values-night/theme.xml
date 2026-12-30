@@ -1,5 +1,0 @@
-<resources>
-    <style name="ExtensionTheme" parent="android:style/Theme.Material.NoActionBar">
-        <item name="android:colorAccent">#5DDCCF</item>
-    </style>
-</resources>

@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="background_title">后台运行</string>
-    <string name="background_hint">如果 PocketOSC 无法连接或息屏后掉线，先打开一次本扩展，再到系统设置中将本扩展和 PocketOSC 的电池用量设为不受限制，并允许后台运行或自启动。</string>
-    <string name="background_open">打开扩展的应用设置</string>
-    <string name="background_missing">请在 Android 设置的应用列表中找到本扩展。</string>
-</resources>

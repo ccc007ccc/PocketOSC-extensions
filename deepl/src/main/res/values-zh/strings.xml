@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="app_name">PocketOSC · DeepL 翻译</string>
-    <string name="introduction">选用本扩展后，待译文字将发送至 DeepL。默认使用 API Free，持有 API Pro 密钥时请勾选下方选项。每个目标语种分别请求，可能产生费用。</string>
-    <string name="key">DeepL API 密钥</string>
-    <string name="pro">使用 DeepL API Pro</string>
-</resources>

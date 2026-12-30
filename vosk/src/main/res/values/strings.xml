@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="app_name">Vosk for PocketOSC</string>
-    <string name="intro">Download a language, then select Vosk for speech recognition in PocketOSC. Recognition runs on this device. Audio is never sent to a cloud service.</string>
-    <string name="license">Models from Alpha Cephei · Apache 2.0 · alphacephei.com/vosk/models</string>
-</resources>

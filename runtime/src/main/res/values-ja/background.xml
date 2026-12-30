@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="background_title">バックグラウンド実行</string>
-    <string name="background_hint">接続できない場合や画面を消すと切断される場合は、この拡張機能を一度開きます。システム設定で本アプリと PocketOSC の電池使用を制限なしにし、バックグラウンド実行や自動起動を許可してください。</string>
-    <string name="background_open">拡張機能のアプリ設定を開く</string>
-    <string name="background_missing">Android の設定でアプリ一覧からこの拡張機能を選択してください。</string>
-</resources>

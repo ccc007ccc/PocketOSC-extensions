@@ -1,0 +1,23 @@
+plugins { id 'com.android.library' }
+
+// Source library, compiled into PocketOSC. No application ID, launcher, installer or exportable service.
+android {
+    namespace = "io.pocketosc.extension.providers"
+    compileSdk { version = release(37) { minorApiLevel = 2 } }
+    buildToolsVersion = '37.0.0'
+    defaultConfig { minSdk = 28 }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    api project(':engine')
+    compileOnly 'net.java.dev.jna:jna:5.19.1@aar'
+    // Must match PocketOSC's signed native runtime catalog and its JNI bindings.
+    //noinspection NewerVersionAvailable
+    compileOnly 'com.microsoft.onnxruntime:onnxruntime-android:1.30.0@aar'
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20261213'
+}

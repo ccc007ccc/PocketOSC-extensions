@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "manifest": {
+    "apiVersion": 1,
+    "author": "ccc007ccc",
+    "capabilities": [
+      "speech_recognition"
+    ],
+    "description": "使用自己的百度智能云 API Key 和 Secret Key。语音分段发送至百度，返回最终识别文字，服务可能收费。",
+    "engine": "baidu-asr",
+    "id": "io.pocketosc.extension.baidu",
+    "languages": [
+      "zh-CN"
+    ],
+    "license": "LicenseRef-PocketOSC-Extensions",
+    "minAppVersion": "0.6.8",
+    "name": "百度 · 普通话短语音识别",
+    "runtime": [
+      "cloud"
+    ],
+    "sourceUrl": "https://github.com/ccc007ccc/PocketOSC-extensions/tree/main/baidu",
+    "version": "1.0.0"
+  },
+  "config": {
+    "devPid": 1537
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "format": 1,
+  "manifest": {
+    "apiVersion": 1,
+    "author": "ccc007ccc",
+    "capabilities": [
+      "translation"
+    ],
+    "description": "使用自己的 DeepL API Free 或 Pro 密钥，将待译文字发送至 DeepL，支持中英日韩，服务可能收费。",
+    "engine": "deepl",
+    "id": "io.pocketosc.extension.deepl",
+    "languages": [
+      "zh",
+      "en",
+      "ja",
+      "ko"
+    ],
+    "license": "LicenseRef-PocketOSC-Extensions",
+    "minAppVersion": "0.6.8",
+    "name": "DeepL · 文字翻译",
+    "runtime": [
+      "cloud"
+    ],
+    "sourceUrl": "https://github.com/ccc007ccc/PocketOSC-extensions/tree/main/deepl",
+    "version": "1.0.0"
+  },
+  "config": {
+    "targets": {
+      "zh": "ZH-HANS",
+      "en": "EN-US",
+      "ja": "JA",
+      "ko": "KO"
+    }
+  }
+}

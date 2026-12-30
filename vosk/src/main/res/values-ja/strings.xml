@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="app_name">PocketOSC 用 Vosk</string>
-    <string name="intro">モデルをダウンロードし、PocketOSC の拡張機能で音声認識に Vosk を選択します。この端末で認識し、音声をクラウドに送信しません。</string>
-    <string name="license">モデル提供元 Alpha Cephei · Apache 2.0 · alphacephei.com/vosk/models</string>
-</resources>
