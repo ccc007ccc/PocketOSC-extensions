@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PocketOSC · 微信离线识别</string>
+    <string name="intro">下载语音包，或导入原始的微信输入法离线语音包。这里只提取普通话模型和词表，无需安装输入法。选好后，请回到 PocketOSC 的扩展中心启用识别。</string>
+    <string name="license">非官方扩展，使用 VoiceKey 的本地推理引擎。语音在本机处理。模型来源为 download.z.weixin.qq.com，请在获得使用授权后下载或导入。</string>
+</resources>

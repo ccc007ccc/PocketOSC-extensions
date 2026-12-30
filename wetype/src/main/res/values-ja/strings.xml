@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PocketOSC 用 WeType オフライン認識</string>
+    <string name="intro">中国語の音声パックをダウンロードするか、WeType の元のオフライン音声パックを読み込みます。モデルと辞書だけを取り出すため、キーボードのインストールは不要です。PocketOSC の拡張機能で選択してください。</string>
+    <string name="license">VoiceKey の端末内の認識エンジンを使う非公式の拡張機能です。音声は端末内で処理されます。利用権限のあるモデルのみ取得してください。提供元 · download.z.weixin.qq.com</string>
+</resources>

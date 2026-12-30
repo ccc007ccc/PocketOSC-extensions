@@ -3,6 +3,10 @@
 .local/
 .idea/
 build/
+target/
+*.xnet
+*.flute
+*.pcm
 local.properties
 *.iml
 *.apk

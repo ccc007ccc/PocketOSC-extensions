@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">WeType Offline for PocketOSC</string>
+    <string name="intro">Download the Mandarin speech pack or import the original WeType offline package. Only the model and vocabulary are extracted. No keyboard installation is needed. Select the extension in PocketOSC to start recognition.</string>
+    <string name="license">Unofficial integration using the local VoiceKey engine. Audio stays on the device unless you share it over your LAN. Obtain the model only if authorized. Source · download.z.weixin.qq.com</string>
+</resources>

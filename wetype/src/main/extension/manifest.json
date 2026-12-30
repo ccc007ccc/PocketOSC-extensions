@@ -1,0 +1,23 @@
+{
+  "id": "io.pocketosc.extension.wetype",
+  "name": "微信输入法 · 离线语音识别",
+  "description": "非官方扩展。使用单独获取的微信输入法语音包在本机识别，可在可信局域网共享。无需登录，语音不会提交到云端。",
+  "version": "1.0.0",
+  "packageName": "io.pocketosc.extension.wetype",
+  "serviceClass": "io.pocketosc.extension.wetype.ProviderService",
+  "apiVersion": 1,
+  "capabilities": [
+    "speech_recognition"
+  ],
+  "runtime": [
+    "offline",
+    "lan"
+  ],
+  "languages": [
+    "zh-CN"
+  ],
+  "minAppVersion": "0.6.8",
+  "author": "ccc007ccc",
+  "license": "LicenseRef-PocketOSC-Extensions",
+  "sourceUrl": "https://github.com/ccc007ccc/PocketOSC-extensions/tree/main/wetype"
+}

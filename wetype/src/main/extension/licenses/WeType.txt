@@ -1,0 +1,12 @@
+Unofficial offline integration for PocketOSC. Not affiliated with or endorsed by Tencent.
+The speech model and vocabulary belong to their respective rights holders.
+The original model archive is obtained separately from the publisher or imported by the user.
+No model weights or input method application are distributed in this package.
+
+Offline inference modules from VoiceKey, revision 55a023969d5184af94d31608595e5ff8dc3813df.
+https://github.com/anyshu/voicekey/tree/55a023969d5184af94d31608595e5ff8dc3813df/crates/wtlocal
+VoiceKey states that it is intended for learning and personal use. No redistribution license
+for these modules was found at this revision. Obtain permission before distributing builds.
+
+Rust bindings use jni-rs, memmap2, anyhow and rayon. See the Cargo.lock in the source tree
+for the exact dependency versions. The licenses of dependencies apply independently.

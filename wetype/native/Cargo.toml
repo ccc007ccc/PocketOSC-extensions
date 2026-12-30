@@ -1,0 +1,20 @@
+[package]
+name = "pocketosc-wetype"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.88"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+anyhow = "1.0"
+jni = { version = "0.21", default-features = false }
+memmap2 = "0.9"
+rayon = "1.11"
+
+[profile.release]
+lto = "thin"
+strip = "symbols"
+codegen-units = 1

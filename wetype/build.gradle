@@ -1,0 +1,24 @@
+plugins { id 'com.android.application' }
+
+ext.extensionVersionCode = 1
+apply from: rootProject.file('gradle/extension.gradle')
+
+dependencies { implementation project(':offline') }
+
+def outputDir = layout.buildDirectory.dir('native/jniLibs')
+def nativeEngine = tasks.register('buildOfflineEngine', Exec) {
+    // Verify downloaded or locally supplied modules on every build. Cargo handles incremental builds.
+    outputs.upToDateWhen { false }
+    outputs.file(outputDir.map { it.file('arm64-v8a/libpocketosc_wetype.so') })
+    commandLine 'python3', rootProject.file('tools/build-wetype.py')
+}
+
+android {
+    sourceSets.main.jniLibs.srcDir(outputDir.get().asFile)
+    defaultConfig.testInstrumentationRunner = 'io.pocketosc.extension.wetype.ModelChecks'
+}
+
+tasks.named('preBuild') { dependsOn nativeEngine }
+tasks.named('packageExtension') {
+    dependsOn ':lan:test', ':lan:lintRelease', ':offline:test', ':offline:lintRelease'
+}
