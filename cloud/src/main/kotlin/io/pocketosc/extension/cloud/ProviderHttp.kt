@@ -38,14 +38,17 @@ internal fun readResponse(input: InputStream, length: Long, checkActive: () -> U
             checkActive()
             val read = input.read(bytes, count, minOf(8192, bytes.size - count))
             if (read == -1) break
+            require(read > 0)
             count += read
         }
         require(count in 1..MAX_RESPONSE && (length == -1L || count.toLong() == length))
         val text = bytes.decodeToString(0, count, throwOnInvalidSequence = true)
+        require(text.trimStart().startsWith('{'))
         var depth = 0
         var quoted = false
         var escape = false
         for (char in text) {
+            require(char >= ' ' || !quoted && char in "\r\n\t")
             when {
                 escape -> escape = false
                 quoted && char == '\\' -> escape = true

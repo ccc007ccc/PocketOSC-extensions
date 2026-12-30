@@ -29,6 +29,19 @@ class ModelFilesTest {
         assertTrue(temp.root.listFiles()!!.isEmpty())
     }
 
+    @Test fun modelDownloadMustMakeProgressOrRemoveItsStagingDirectory() {
+        val stalled = object : InputStream() {
+            override fun read() = error("Unexpected read")
+            override fun read(bytes: ByteArray, off: Int, len: Int) = 0
+        }
+        var attempts = 0
+        assertThrows(IllegalArgumentException::class.java) {
+            files.install(pack, stalled, -1L, { check(++attempts == 1) }, { fail("No bytes received") })
+        }
+        assertNull(files.selected())
+        assertTrue(temp.root.listFiles()!!.isEmpty())
+    }
+
     @Test fun onlyAcceptPathsUnderExpectedRoot() {
         fun archive(path: String) = temp.newFile().also { file ->
             ZipOutputStream(file.outputStream()).use {

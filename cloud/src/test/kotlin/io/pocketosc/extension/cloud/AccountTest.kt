@@ -1,5 +1,6 @@
 package io.pocketosc.extension.cloud
 
+import java.io.InputStream
 import org.junit.Assert.*
 import org.junit.Test
 
@@ -15,6 +16,23 @@ class AccountTest {
         assertThrows(IllegalArgumentException::class.java) { Account("a\nb") }
         assertThrows(IllegalArgumentException::class.java) { Account("key", "a b") }
         assertThrows(IllegalArgumentException::class.java) { Account.decode(account.encode() + byteArrayOf(1)) }
+    }
+
+    @Test fun invalidJsonAndStalledStreamsCannotBecomeSuccessfulResponses() {
+        val stalled = object : InputStream() {
+            override fun read() = error("Unexpected read")
+            override fun read(bytes: ByteArray, off: Int, len: Int) = 0
+        }
+        var attempts = 0
+        assertThrows(IllegalArgumentException::class.java) {
+            readResponse(stalled, -1) { check(++attempts == 1) }
+        }
+        for (data in listOf("{}\u0000{}".toByteArray(), "{\"v\":\"a\u0000b\"}".toByteArray(),
+            "{\"v\":\"a\tb\"}".toByteArray(), byteArrayOf(123, -1, 125))) {
+            assertTrue(runCatching { readResponse(data.inputStream(), -1) {} }.isFailure)
+        }
+        val valid = "\n{\t\"value\":\"a\\tb\"\r}"
+        assertEquals("a\tb", readResponse(valid.byteInputStream(), -1) {}.getString("value"))
     }
 
     @Test fun networkResponsesAreBoundedAndComplete() {

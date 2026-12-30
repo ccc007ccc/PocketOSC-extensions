@@ -60,8 +60,8 @@ internal class ModelFiles(private val root: File) {
                     checkActive()
                     val count = input.read(chunk)
                     if (count == -1) break
+                    require(count > 0 && count <= pack.size - received)
                     received += count
-                    require(received <= pack.size)
                     digest.update(chunk, 0, count)
                     output.write(chunk, 0, count)
                     progress((received * 100 / pack.size).toInt())
@@ -104,8 +104,8 @@ internal class ModelFiles(private val root: File) {
                         checkActive()
                         val n = zip.read(chunk)
                         if (n == -1) break
+                        require(n > 0 && n <= 100 * 1024 * 1024 - size)
                         size += n
-                        require(size <= 100 * 1024 * 1024)
                         stream.write(chunk, 0, n)
                     }
                 }
