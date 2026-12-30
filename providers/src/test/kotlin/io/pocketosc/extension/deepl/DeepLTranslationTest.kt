@@ -49,6 +49,15 @@ class DeepLTranslationTest {
         assertEquals(1, calls)
     }
 
+    @Test fun missingTargetsCannotBeEnabledByPassingARegion() = runBlocking {
+        var accessed = false
+        val engine = DeepLTranslation({ accessed = true; null }, targets = mapOf("ja" to "JA"))
+        for (language in listOf("en", "en-US", "zh-HK", "ko-KR")) {
+            assertTrue(runCatching { engine.translate("text", null, language) }.isFailure)
+        }
+        assertFalse(accessed)
+    }
+
     @Test fun cancellationWipesPendingPayload() = runBlocking {
         val account = Account("dummy")
         lateinit var bytes: ByteArray

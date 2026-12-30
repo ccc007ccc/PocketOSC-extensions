@@ -14,6 +14,7 @@ internal class DeepLTranslation(
 ) : TextEngine {
     override suspend fun translate(text: String, sourceLanguage: String?, targetLanguage: String): String {
         require(text.isNotBlank() && text.length <= 16_384)
+        require(targetLanguage.substringBefore('-').lowercase() in targets)
         val target = targets[targetLanguage.lowercase()] ?: when (targetLanguage.uppercase()) {
             "ZH", "ZH-CN", "ZH-HANS" -> "ZH-HANS"
             "ZH-TW", "ZH-HK", "ZH-HANT" -> "ZH-HANT"
