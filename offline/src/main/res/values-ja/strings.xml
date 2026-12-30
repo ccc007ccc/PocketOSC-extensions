@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="failed">空き容量とネットワークを確認してください。読み込む場合は、この言語用の元のパッケージを選んでください。</string>
+    <string name="import_model">モデルパッケージを読み込む</string>
+    <string name="import_progress">読み込み中 %1$d%%</string>
+    <string name="no_picker">ファイルを選択できません。モデルをダウンロードしてください。</string>
+    <string name="working">モデルを確認中…</string>
+    <string name="verifying">確認して展開中…</string>
+    <string name="progress">ダウンロード中 %1$d%%</string>
+    <string name="download">ダウンロード</string>
+    <string name="size">ダウンロード %1$d MiB</string>
+    <string name="cancel">キャンセル</string>
+    <string name="ready">取得済み</string>
+    <string name="choose">この言語を使用</string>
+    <string name="selected">使用中</string>
+    <string name="remove">モデルを削除</string>
+</resources>

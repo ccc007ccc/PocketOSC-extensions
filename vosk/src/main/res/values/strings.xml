@@ -2,18 +2,5 @@
 <resources>
     <string name="app_name">Vosk for PocketOSC</string>
     <string name="intro">Download a language, then select Vosk for speech recognition in PocketOSC. Recognition runs on this device. Audio is never sent to a cloud service.</string>
-    <string name="chinese">Mandarin Chinese</string>
-    <string name="english">English (US)</string>
     <string name="license">Models from Alpha Cephei · Apache 2.0 · alphacephei.com/vosk/models</string>
-    <string name="failed">Could not complete the operation. Check storage and network access, then retry.</string>
-    <string name="working">Checking models…</string>
-    <string name="verifying">Checking and unpacking…</string>
-    <string name="progress">Downloading %1$d%%</string>
-    <string name="download">Download</string>
-    <string name="size">%1$d MiB download</string>
-    <string name="cancel">Cancel</string>
-    <string name="ready">Downloaded</string>
-    <string name="choose">Use this language</string>
-    <string name="selected">In use</string>
-    <string name="remove">Delete model</string>
 </resources>

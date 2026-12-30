@@ -1,5 +1,6 @@
 package io.pocketosc.extension.vosk
 
+import io.pocketosc.extension.offline.ModelFiles
 import android.app.Activity
 import android.app.Instrumentation
 import android.os.Bundle
@@ -20,7 +21,7 @@ class ModelChecks : Instrumentation() {
         val report = Bundle()
         val result = try {
             check(targetContext.packageName == "io.pocketosc.extension.vosk.check")
-            val files = ModelFiles(targetContext.noBackupFilesDir.resolve("models"))
+            val files = ModelFiles(targetContext.noBackupFilesDir.resolve("models"), Pack.entries)
             for (pack in Pack.entries) {
                 val archive = File(targetContext.cacheDir, pack.folder + ".zip")
                 if (!files.installed(pack)) archive.inputStream().use { input ->

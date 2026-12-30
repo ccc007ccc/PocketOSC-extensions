@@ -2,18 +2,5 @@
 <resources>
     <string name="app_name">PocketOSC · Vosk 离线识别</string>
     <string name="intro">下载语言模型后，在 PocketOSC 的扩展中心选择 Vosk 进行识别。识别在这台设备上完成，音频不会发送到云端。</string>
-    <string name="chinese">普通话</string>
-    <string name="english">美式英语</string>
     <string name="license">模型来自 Alpha Cephei，采用 Apache 2.0 许可证。alphacephei.com/vosk/models</string>
-    <string name="failed">操作失败，请检查存储空间和网络后重试。</string>
-    <string name="working">正在检查模型…</string>
-    <string name="verifying">正在校验和解压…</string>
-    <string name="progress">下载中 %1$d%%</string>
-    <string name="download">下载</string>
-    <string name="size">下载大小 %1$d MiB</string>
-    <string name="cancel">取消</string>
-    <string name="ready">已下载</string>
-    <string name="choose">使用该语言</string>
-    <string name="selected">当前使用</string>
-    <string name="remove">删除模型</string>
 </resources>

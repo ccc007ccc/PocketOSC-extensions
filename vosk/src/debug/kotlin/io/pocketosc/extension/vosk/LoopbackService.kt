@@ -1,43 +1,8 @@
 package io.pocketosc.extension.vosk
 
-import android.content.Intent
-import io.pocketosc.extension.lan.SharingForegroundService
-import io.pocketosc.extension.lan.SpeechServer
-import java.net.Inet4Address
-import java.net.InetAddress
-import kotlinx.coroutines.*
+import io.pocketosc.extension.offline.ModelLoopback
 
-/** Android component check only. Never advertises or listens on a LAN interface. */
-class LoopbackService : SharingForegroundService() {
-    private val work = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-    private val server by lazy {
-        SpeechServer(BuildConfig.EXTENSION_ID, OfflineEngine.get(this),
-            InetAddress.getByName("127.0.0.1") as Inet4Address, 8)
-    }
-
-    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        if (intent?.action != "loopback") {
-            stopSelf()
-            return START_NOT_STICKY
-        }
-        promote()
-        work.launch {
-            val file = cacheDir.resolve("loopback")
-            try {
-                server.start { stopSelf() }
-                file.writeText(server.port.toString())
-                delay(45_000)
-            } finally {
-                file.delete()
-                stopSelf()
-            }
-        }
-        return START_NOT_STICKY
-    }
-
-    override fun onDestroy() {
-        work.cancel()
-        server.close()
-        super.onDestroy()
-    }
+class LoopbackService : ModelLoopback() {
+    override val extensionId = BuildConfig.EXTENSION_ID
+    override val models by lazy { OfflineEngine.get(this) }
 }

@@ -1,5 +1,6 @@
 package io.pocketosc.extension.vosk
 
+import io.pocketosc.extension.offline.ModelFiles
 import java.io.File
 import java.io.InputStream
 import java.util.zip.ZipEntry
@@ -12,7 +13,7 @@ import org.junit.rules.TemporaryFolder
 class ModelFilesTest {
     @get:Rule val temp = TemporaryFolder()
     private val pack = Pack.ENGLISH
-    private val files get() = ModelFiles(temp.root)
+    private val files get() = ModelFiles(temp.root, Pack.entries)
 
     @Test fun rejectedArchiveNeverBecomesVisible() {
         for (bytes in listOf(ByteArray(3), ByteArray(70000))) {
@@ -51,10 +52,10 @@ class ModelFilesTest {
             }
         }
         val out = temp.newFolder()
-        for (name in listOf("bad/am/final.mdl", "ok/../escape", "ok/a/../../escape", "ok//absolute", "ok/a\\b")) {
-            assertThrows(IllegalArgumentException::class.java) { files.extract("ok", archive(name), out) {} }
+        for (name in listOf("bad/am/final.mdl", "${pack.folder}/../escape", "${pack.folder}/a/../../escape", "${pack.folder}//absolute", "${pack.folder}/a\\b")) {
+            assertThrows(IllegalArgumentException::class.java) { pack.extract(archive(name), out) {} }
         }
-        files.extract("ok", archive("ok/am/final.mdl"), out) {}
+        pack.extract(archive("${pack.folder}/am/final.mdl"), out) {}
         assertEquals(1L, File(out, "am/final.mdl").length())
         assertFalse(temp.root.resolve("escape").exists())
     }

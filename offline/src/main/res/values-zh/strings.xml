@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="failed">请检查存储空间和网络。导入时请选择与当前语言匹配的原始模型包。</string>
+    <string name="import_model">导入模型包</string>
+    <string name="import_progress">导入中 %1$d%%</string>
+    <string name="no_picker">设备未提供文件选择器，请直接下载模型。</string>
+    <string name="working">正在检查模型…</string>
+    <string name="verifying">正在校验和解压…</string>
+    <string name="progress">下载中 %1$d%%</string>
+    <string name="download">下载</string>
+    <string name="size">下载大小 %1$d MiB</string>
+    <string name="cancel">取消</string>
+    <string name="ready">已下载</string>
+    <string name="choose">使用该语言</string>
+    <string name="selected">当前使用</string>
+    <string name="remove">删除模型</string>
+</resources>
