@@ -54,10 +54,13 @@ internal class BaiduSpeech(
                 .put("cuid", account.id).put("token", token.value).put("len", size).put("speech", encoded)
             val response = http.postJson("https://vop.baidu.com/server_api", body)
             val code = response.opt("err_no") as? Int ?: error("Missing result code")
+            // Short speech REST only. A poor-quality or too-short clip yields an empty final.
+            // https://cloud.baidu.com/doc/SPEECH/s/Zlbxew2qk
+            if (code == 3301 || code == 3314) return ""
             if (code == 3302 && cached === token) invalidate()
             check(code == 0)
             return (response.getJSONArray("result").opt(0) as? String)?.trim()
-                ?.takeIf { it.length <= 16_384 && it.isNotBlank() } ?: error("Missing transcript")
+                ?.takeIf { it.length <= 16_384 } ?: error("Missing transcript")
         } finally {
             pcm.fill(0)
         }

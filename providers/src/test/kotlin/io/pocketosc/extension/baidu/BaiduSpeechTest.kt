@@ -81,6 +81,42 @@ class BaiduSpeechTest {
         assertEquals(1, authCalls)
     }
 
+    @Test fun discardOnlyTheRejectedClipAndRecognizeTheNextOneWithoutRetrying() = runBlocking {
+        val account = Account("key", "secret")
+        val replies = listOf(
+            """{"err_no":3301,"result":["unreliable"]}""",
+            """{"err_no":3314}""",
+            """{"err_no":0,"result":["  "]}""",
+            ok,
+        )
+        var requests = 0
+        var tokens = 0
+        val engine = BaiduSpeech({ account }, ProviderHttp { _, _, type, _ ->
+            if (type == FORM_TYPE) { tokens++; JSONObject(auth) }
+            else JSONObject(replies[requests++])
+        })
+        for (expected in listOf("", "", "", "你好")) {
+            assertEquals(expected, engine.recognize(audio, "zh") { fail("No partials") })
+        }
+        assertEquals(4, requests)
+        assertEquals(1, tokens)
+    }
+
+    @Test fun badParametersQuotaAndMalformedResponsesRemainErrors() = runBlocking {
+        val account = Account("key", "secret")
+        val problems = listOf(3300, 3303, 3304, 3305, 3308, 3309, 3312, 3316).map {
+            """{"err_no":$it,"result":["unreliable"]}"""
+        } + listOf("""{"err_no":0}""", """{"err_no":0,"result":[]}""", """{"err_no":"3301"}""")
+        for (problem in problems) {
+            var requests = 0
+            val engine = BaiduSpeech({ account }, ProviderHttp { _, _, type, _ ->
+                if (type == FORM_TYPE) JSONObject(auth) else { requests++; JSONObject(problem) }
+            })
+            assertTrue(runCatching { engine.recognize(audio, null) {} }.isFailure)
+            assertEquals(1, requests)
+        }
+    }
+
     @Test fun interruptedRequestsAndProviderErrorsCannotBecomeFinalTextOrTriggerRetries() = runBlocking {
         val account = Account("key", "secret")
         var calls = 0
